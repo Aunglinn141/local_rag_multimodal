@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>太极问答</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="module" src="/assets/studio.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <aside id="sidebar" aria-label="对话侧栏">
+    <div class="sidebar-head">
+      <button id="brand-home" class="icon-button" aria-label="返回太极问答" title="太极问答"><span class="taiji" aria-hidden="true"></span></button>
+      <button id="close-sidebar" class="icon-button quiet" aria-label="收起侧栏" title="收起侧栏"><span class="icon i-panel" aria-hidden="true"></span></button>
+    </div>
+    <nav class="sidebar-nav" aria-label="工作区">
+      <button id="new-chat" class="nav-item"><span class="icon i-compose" aria-hidden="true"></span>新对话</button>
+      <button id="find-chat" class="nav-item"><span class="icon i-search" aria-hidden="true"></span>搜索对话</button>
+      <button id="library-tab" class="nav-item"><span class="icon i-library" aria-hidden="true"></span>资料库</button>
+    </nav>
+    <section class="history" id="history" aria-labelledby="history-title" hidden>
+      <h2 id="history-title">最近对话</h2>
+      <div id="chat-list"></div>
+    </section>
+    <div class="sidebar-footer"><a id="standalone" class="nav-item" href="http://127.0.0.1:7860/ui/">
+      <span class="icon i-chart" aria-hidden="true"></span>独立评分<span class="external-arrow" aria-hidden="true">↗</span>
+    </a></div>
+  </aside>
+  <button id="scrim" aria-label="关闭侧栏" tabindex="-1" hidden></button>
+
+  <main id="main-panel">
+    <header class="topbar">
+      <button id="open-sidebar" class="icon-button" aria-label="打开侧栏" aria-controls="sidebar" title="打开侧栏"><span class="icon i-panel" aria-hidden="true"></span></button>
+      <details id="model-info" class="model-menu">
+        <summary>太极问答<span class="icon i-chevron" aria-hidden="true"></span></summary>
+        <div class="popover model-card"><small>当前视觉模型</small><strong id="model-name">Qwen-VL</strong></div>
+      </details>
+      <button id="quick-new" class="icon-button" aria-label="新建对话" title="新对话"><span class="icon i-compose" aria-hidden="true"></span></button>
+    </header>
+
+    <section id="ask-pane" class="chat-pane empty" aria-label="练习问答">
+      <div id="chat-scroll" class="chat-scroll" tabindex="-1"><div id="transcript" class="read-width" role="log" aria-label="对话消息" aria-live="off"></div></div>
+      <div class="composer-area"><div class="composer-inner read-width">
+        <h1 id="welcome">有什么可以帮忙的？</h1>
+        <form id="ask-form" class="composer">
+          <div id="attachment-row" class="attachment-row" hidden>
+            <button type="button" id="edit-practice" class="file-chip" title="查看附件"><img id="attachment-thumbnail" alt="" hidden><span class="icon i-file" aria-hidden="true"></span><span id="attachment-name"></span></button>
+            <button type="button" id="clear-file" class="icon-button remove-file" aria-label="移除附件" title="移除附件"><span class="icon i-close" aria-hidden="true"></span></button>
+          </div>
+          <div class="composer-line">
+            <div class="attach-anchor">
+              <button type="button" id="attach-toggle" class="icon-button" aria-label="添加附件" aria-controls="attach-menu" aria-expanded="false" title="添加附件"><span class="icon i-plus" aria-hidden="true"></span></button>
+              <div id="attach-menu" class="popover attach-menu" hidden>
+                <button type="button" id="choose-practice" class="nav-item"><span class="icon i-file" aria-hidden="true"></span>上传图片或视频</button>
+                <button type="button" id="choose-library" class="nav-item"><span class="icon i-library" aria-hidden="true"></span>打开资料库</button>
+              </div>
+            </div>
+            <button type="button" id="choose-image" class="icon-button" title="从本地选择图片" aria-label="从本地选择图片">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.7"/><path d="m4 18 5-5 3 3 4.5-5 4.5 5"/></svg>
+            </button>
+            <textarea id="question" rows="1" maxlength="1800" aria-label="你的问题" placeholder="输入问题或粘贴图片" enterkeyhint="send"></textarea>
+            <button id="ask-button" type="submit" class="send-button" aria-label="发送消息" title="发送消息" disabled><span class="icon i-send" aria-hidden="true"></span></button>
+          </div>
+        </form>
+        <div id="shortcuts" class="shortcuts">
+          <button type="button" id="suggest-search"><span class="icon i-search" aria-hidden="true"></span>查找太极资料</button>
+          <button type="button" id="suggest-practice"><span class="icon i-file" aria-hidden="true"></span>分析我的练习</button>
+        </div>
+        <p id="ask-status" class="inline-status" role="status"></p>
+      </div></div>
+    </section>
+
+    <section id="library-pane" class="library-pane" aria-labelledby="library-heading" hidden>
+      <div class="library-inner">
+        <button id="ask-tab" type="button" class="text-button back">‹ 返回对话</button>
+        <h1 id="library-heading">太极资料库</h1>
+        <p class="subtle">按页查看课件原文和配图，也可以添加供问答检索的图片和视频。</p>
+        <form id="library-form" class="library-upload">
+          <label class="field-label">选择本地图片或视频，也可直接粘贴图片<input id="library-files" type="file" multiple required accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.mkv,.avi,.webm,.wmv"></label>
+          <button type="button" id="clear-library-files" class="text-button" hidden>清空选择</button>
+          <small id="library-limit"></small>
+          <button class="solid-button" id="add-library">加入资料库</button>
+          <span id="library-status" class="inline-status" role="status"></span>
+        </form>
+        <div class="browse-head"><div><h2>已索引资料</h2><small id="counts"></small></div>
+          <select id="kind" aria-label="资料类型"><option value="">全部类型</option><option value="page">课件原文</option><option value="image">独立图片</option><option value="video">视频</option></select>
+        </div>
+        <div class="caption-state"><span id="caption-status" role="status"></span> <button id="caption-retry" type="button" class="text-button" hidden>重试画面描述</button></div>
+        <div id="gallery" class="gallery"></div><button type="button" class="outline-button" id="more" hidden>加载更多</button>
+      </div>
+    </section>
+  </main>
+</div>
+<input id="practice-file" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.mkv,.avi,.webm,.wmv" hidden>
+<dialog id="practice-dialog" aria-labelledby="practice-title">
+  <form id="practice-settings">
+    <div class="dialog-head"><h2 id="practice-title">本次对话附件</h2><button type="button" class="icon-button" data-close aria-label="关闭"><span class="icon i-close" aria-hidden="true"></span></button></div>
+    <p id="practice-filename" class="dialog-filename"></p>
+    <div id="practice-preview" class="practice-preview" hidden></div>
+    <details id="compare" hidden>
+      <summary>示范设置 <span class="icon i-chevron" aria-hidden="true"></span></summary>
+      <label class="field-label" for="template">对照示范</label><select id="template" aria-describedby="template-help"><option value="">自动匹配示范</option></select>
+      <small id="template-help" role="status"></small>
+      <div class="template-actions"><a id="manage-templates" class="text-button" href="http://127.0.0.1:7860/ui/?tab=library" target="_blank" rel="noopener">管理参考模板 ↗</a><button type="button" id="refresh-templates" class="text-button">刷新模板</button></div>
+      <fieldset id="declarations" hidden disabled>
+        <legend>核对本次练习</legend>
+        <label class="field-label">实际招式<input id="action-id" required maxlength="100"></label>
+        <div class="pair">
+          <label class="field-label">拍摄视角<select id="view"><option value="front">正面</option><option value="side">侧面</option><option value="back">背面</option></select></label>
+          <label class="field-label">动作方向<select id="side"><option value="left">左式</option><option value="right">右式</option><option value="neutral">无左右区分</option></select></label>
+        </div>
+      </fieldset>
+    </details>
+    <p id="practice-status" class="inline-status" role="status"></p>
+    <div class="dialog-actions"><button id="dismiss-practice" type="button" class="outline-button" data-close>取消</button><button id="confirm-practice" class="solid-button">添加到对话</button></div>
+  </form>
+</dialog>
+<dialog id="search-dialog" aria-labelledby="search-title">
+  <div class="dialog-head"><h2 id="search-title">搜索对话</h2><button type="button" class="icon-button" data-close aria-label="关闭"><span class="icon i-close" aria-hidden="true"></span></button></div>
+  <input type="search" id="chat-search" aria-label="搜索历史对话" placeholder="搜索问题或回答" autocomplete="off">
+  <div id="search-results"></div>
+</dialog>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <form method="dialog">
+    <h2 id="delete-title">删除这段对话？</h2><p id="delete-name" class="dialog-filename"></p>
+    <div class="dialog-actions"><button value="cancel" class="outline-button" autofocus>取消</button><button value="delete" class="danger-button">删除对话</button></div>
+  </form>
+</dialog>
+<div id="announcement" class="sr-only" role="status"></div>
+</body>
+</html>

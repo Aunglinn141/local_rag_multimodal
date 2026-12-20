@@ -1,0 +1,15 @@
+# Install in the separate RAG environment. The scoring workbench uses requirements.txt.
+langgraph==1.2.20
+networkx==3.4.2
+fastapi==0.115.6
+uvicorn==0.34.0
+pydantic==2.11.7
+httpx==0.28.1
+python-multipart==0.0.22
+numpy==2.2.1
+faiss-cpu==1.16.1
+open-clip-torch==3.2.0
+transformers==4.45.2
+rtmlib==0.0.16
+onnxruntime==1.23.2
+pillow==10.4.0

@@ -1,0 +1,77 @@
+{
+  "source": "synthetic_landmarks",
+  "clips": [
+    {
+      "id": "two_reps",
+      "video": "two_reps.mp4",
+      "split": "test",
+      "participant": "synthetic",
+      "repetitions": [
+        {
+          "start_ms": 600,
+          "end_ms": 3000,
+          "deviation": null
+        },
+        {
+          "start_ms": 3600,
+          "end_ms": 6000,
+          "deviation": null
+        }
+      ]
+    },
+    {
+      "id": "slow",
+      "video": "slow.mp4",
+      "split": "test",
+      "participant": "synthetic",
+      "repetitions": [
+        {
+          "start_ms": 600,
+          "end_ms": 4200,
+          "deviation": null
+        }
+      ]
+    },
+    {
+      "id": "trunk_lean",
+      "video": "trunk_lean.mp4",
+      "split": "test",
+      "participant": "synthetic",
+      "repetitions": [
+        {
+          "start_ms": 600,
+          "end_ms": 3000,
+          "deviation": "trunk:high"
+        }
+      ]
+    },
+    {
+      "id": "partial",
+      "video": "partial.mp4",
+      "split": "test",
+      "participant": "synthetic",
+      "repetitions": []
+    },
+    {
+      "id": "off_angle",
+      "video": "off_angle.mp4",
+      "split": "test",
+      "participant": "synthetic",
+      "repetitions": []
+    },
+    {
+      "id": "occluded",
+      "video": "occluded.mp4",
+      "split": "test",
+      "participant": "synthetic",
+      "repetitions": []
+    },
+    {
+      "id": "still",
+      "video": "still.mp4",
+      "split": "test",
+      "participant": "synthetic",
+      "repetitions": []
+    }
+  ]
+}

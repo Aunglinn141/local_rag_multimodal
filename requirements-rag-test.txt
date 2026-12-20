@@ -1,0 +1,6 @@
+-r requirements-rag.txt
+# Integration tests run the scoring HTTP app with its deterministic pose fixture.
+pytest==8.3.4
+opencv-python==4.11.0.86
+PyYAML==6.0.2
+psutil==7.0.0

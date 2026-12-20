@@ -1,0 +1,21 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.venv-pose/
+.venv-rag/
+.ruff_cache/
+.idea/
+.codex/
+pytest-cache-files-*/
+**/graphify-out/cache/
+runtime/
+models/
+.env
+.env.*
+!.env.example
+
+# Local literature database, video corpus and user uploads
+/data/bge-m3.sqlite3
+/data/bge-m3.sqlite3-*
+/data/video/
+/data/uploads/

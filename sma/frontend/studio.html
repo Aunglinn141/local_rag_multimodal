@@ -1,0 +1,36 @@
+<main id="studio">
+<header class="mast"><div class="mast-inner"><strong><i class="mark" aria-hidden="true">∿</i> 动作评估工作台</strong>
+<nav aria-label="工作区"><button data-tab="assess" aria-current="page">动作评估</button><button data-tab="library">参考模板</button><button data-tab="live">实时太极</button><button data-tab="tasks">任务记录</button><a id="rag-link" href="http://127.0.0.1:7861/" target="_blank" rel="noopener" title="运行 python app.py rag 后打开问答">太极问答 ↗</a></nav>
+<span id="pose-provider"></span></div></header>
+<div class="workspace">
+<div id="notice" role="status" aria-live="polite"></div>
+<section id="assess">
+<div class="heading"><div><h1>视频动作评估</h1><p>选择参考模板，上传相同招式、视角和方向的练习视频。</p></div><div class="actions heading-actions"><button id="report-history">查看历史报告</button><button class="primary" id="new-assessment">上传练习视频</button></div></div>
+<label class="reference-setting">评分参考模板<select id="reference-choice" aria-label="选择参考模板"><option value="">暂无可用参考模板</option></select></label>
+<div class="comparison">
+<article><h2>练习视频</h2><div class="subhead" id="practice-caption">骨骼标注</div><div class="screen"><video id="practice-video" controls playsinline hidden></video><span id="practice-empty">上传练习视频后查看骨骼标注</span></div><small id="practice-legend"></small></article>
+<article class="scores"><h2 id="score-title">参考匹配分</h2><div class="score"><b id="score">—</b><span>/ 100</span></div><p id="score-components"></p><div id="bars"></div><small id="quality">等待评估结果</small></article>
+</div>
+<article class="evidence"><div class="section-head"><h2>偏差时间轴</h2><div class="actions"><a id="practice-in-chat" hidden target="_blank" rel="noopener">到聊天中跟练 ↗</a><a id="download" hidden download="assessment.json">下载报告</a></div></div><div id="timeline"></div><div class="axis" hidden><span>0:00</span><span id="duration">—</span></div><div id="events"><p class="review-empty">完成练习评估后，这里会显示可回看的动作区间。</p></div></article>
+</section>
+<section id="library" hidden><div class="heading"><div><h1>参考模板</h1><p>检测到人物骨架后即可用作参考。</p></div><button class="primary" id="new-reference">导入参考视频</button></div><div id="references"></div></section>
+<section id="live" hidden><div class="heading"><div><h1>实时太极</h1><p>与参考示范使用相同机位，让手脚入镜，从参考片段的起始姿态开始练习。</p></div></div>
+<article><label>太极参考示范<select id="live-reference"><option value="">仅查看骨架</option></select></label>
+<div class="actions"><button id="live-start" class="primary">打开摄像头</button><button id="live-stop" disabled>停止练习</button></div>
+<div class="screen"><img id="live-frame" hidden alt="本机摄像头骨架画面"><span id="live-empty">摄像头已关闭</span></div>
+<h2 id="live-state">等待练习</h2><p id="live-cue" role="status"></p><p id="live-result"></p><small id="live-perf"></small></article></section>
+<section id="tasks" hidden><div class="heading"><div><h1>任务记录</h1><p>查看处理进度、打开已完成的报告或重试失败任务。</p></div><button id="refresh">刷新</button></div><div id="history"></div></section>
+<dialog id="upload"><form id="upload-form"><div class="section-head"><h2 id="upload-title">上传练习视频</h2><button type="button" id="close-upload" aria-label="关闭">×</button></div>
+<label>视频文件（时长不限，最大 {{max_video_mb}} MB）<input type="file" name="file" data-max-mb="{{max_video_mb}}" accept="video/*,.mkv,.avi" required></label>
+<label>动作名称<input name="action_id" maxlength="100" required placeholder="例如 野马分鬃"></label>
+<label>评估方式<select name="exercise"><option value="taichi">太极拳 · 分阶段评估</option><option value="auto">按动作名称识别</option><option value="generic">通用动作对照</option><option value="squat">侧面深蹲</option></select></label>
+<label>评分配置<select name="motion_profile"><option value="skeleton">骨架评分</option><option value="multichannel_v1">多通道试评 v1 · 骨架、轨迹、光流与节奏</option></select></label>
+<div class="two"><label>拍摄视角<select name="view"><option value="front">正面</option><option value="side">侧面</option><option value="back">背面</option></select></label><label>动作方向<select name="side"><option value="left">左式</option><option value="right">右式</option><option value="neutral">无左右区分</option></select></label></div>
+<div class="two"><label>开始时间（秒）<input type="number" name="start" min="0" step=".001"></label><label>结束时间（秒）<input type="number" name="end" min=".001" step=".001"></label></div>
+<small>起止时间留空时自动识别动作片段。也可以按原视频时间手动指定范围。</small>
+<label id="phase-field">阶段关键点（秒）<input name="phases" placeholder="例如 2.4, 5.8, 8.0"></label>
+<label id="phase-names-field">各阶段招式名（选填，按顺序用逗号分隔）<input name="phase_names" placeholder="起势，手挥琵琶，云手"></label>
+<label>视频来源<input name="source" maxlength="200" required placeholder="例如 本人拍摄"></label>
+<div id="form-error" role="alert"></div><button type="submit" class="primary">提交处理</button></form></dialog>
+<dialog id="review"><div class="section-head"><h2>审核参考片段</h2><button id="close-review" aria-label="关闭">×</button></div><video id="review-video" controls playsinline></video><p id="review-info"></p><label class="check"><input id="review-check" type="checkbox">我已核对动作、片段边界、机位及方向。</label><button id="publish" class="primary">发布此版本</button></dialog>
+</div></main>
